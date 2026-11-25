@@ -292,7 +292,11 @@
     "qwenExpiresAt": "套餐 {date} 到期",
     "qwenRemainingDays": "剩余 {n} 天",
     "qwenAutoRenewOn": "已开启自动续费",
-    "qwenAutoRenewOff": "未开启自动续费"
+    "qwenAutoRenewOff": "未开启自动续费",
+    "kimiWeekly": "周额度",
+    "kimiRateMinutes": "{n}分钟额度",
+    "kimiRateHours": "{n}小时额度",
+    "kimiRateDays": "{n}天额度"
   },
   "tray": {
     "tooltip": "Coding Quota Bar - AI用量监控",
@@ -309,7 +313,7 @@
   "providers": {
     "zhipu": "智谱",
     "minimax": "MiniMax",
-    "kimi": "Kimi",
+    "kimi": "Kimi Code",
     "deepseek": "DeepSeek",
     "mimo": "MiMo",
     "opencode-go": "OpenCode Go",

@@ -160,6 +160,7 @@
               <DeepSeekSection v-else-if="activeProvider.key === 'deepseek'" :account="getActiveAccount(activeProvider)!" />
               <MiMoSection v-else-if="activeProvider.key === 'mimo'" :account="getActiveAccount(activeProvider)!" />
               <OpenCodeGoSection v-else-if="activeProvider.key === 'opencode-go'" :account="getActiveAccount(activeProvider)!" />
+              <KimiSection v-else-if="activeProvider.key === 'kimi'" :account="getActiveAccount(activeProvider)!" />
               <CodexSection v-else-if="activeProvider.key === 'codex'" :account="getActiveAccount(activeProvider)!" />
               <QoderSection v-else-if="activeProvider.key === 'qoder'" :account="getActiveAccount(activeProvider)!" />
               <StepFunSection v-else-if="activeProvider.key === 'stepfun'" :account="getActiveAccount(activeProvider)!" />
@@ -198,6 +199,7 @@ import MiniMaxSection from '../components/minimax/MiniMaxSection.vue'
 import ResetPackageBadge from '../components/ResetPackageBadge.vue'
 import DeepSeekServiceStatus from '../components/deepseek/DeepSeekServiceStatus.vue'
 import OpenCodeGoSection from '../components/opencode-go/OpenCodeGoSection.vue'
+import KimiSection from '../components/kimi/KimiSection.vue'
 import CodexSection from '../components/codex/CodexSection.vue'
 import OpenRouterSection from '../components/openrouter/OpenRouterSection.vue'
 import QoderSection from '../components/qoder/QoderSection.vue'

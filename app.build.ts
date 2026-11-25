@@ -9,7 +9,7 @@ export default {
     { key: 'zhipu', available: true, envVar: 'Z_AI_API_KEY', baseUrl: 'https://open.bigmodel.cn', overseasBaseUrl: 'https://api.z.ai', websiteUrl: 'https://bigmodel.cn/' },
     { key: 'minimax', available: true, envVar: 'MINIMAX_API_KEY', baseUrl: 'https://www.minimaxi.com', overseasBaseUrl: '', websiteUrl: 'https://www.minimaxi.com/' },
     { key: 'deepseek', available: true, envVar: 'DEEPSEEK_API_KEY', baseUrl: 'https://api.deepseek.com', overseasBaseUrl: '', websiteUrl: 'https://platform.deepseek.com/' },
-    { key: 'kimi', available: false, envVar: 'KIMI_API_KEY', baseUrl: '', overseasBaseUrl: '', websiteUrl: '' },
+    { key: 'kimi', available: true, envVar: 'KIMI_API_KEY', baseUrl: 'https://api.kimi.com', overseasBaseUrl: '', websiteUrl: '' },
     { key: 'mimo', available: true, envVar: '', baseUrl: 'https://platform.xiaomimimo.com', overseasBaseUrl: '', websiteUrl: 'https://platform.xiaomimimo.com/console/plan-manage' },
     { key: 'opencode-go', available: true, envVar: 'OPENCODE_API_KEY', baseUrl: 'https://opencode.ai', overseasBaseUrl: '', websiteUrl: 'https://opencode.ai/auth' },
     { key: 'codex', available: true, envVar: '', baseUrl: 'https://chatgpt.com', overseasBaseUrl: '', websiteUrl: 'https://chatgpt.com/' },

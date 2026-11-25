@@ -26,6 +26,7 @@ import openrouterLogo from '@/renderer/src/assets/providers/openrouter.svg'
 import qoderLogo from '@/renderer/src/assets/providers/qoder.png'
 import stepfunLogo from '@/renderer/src/assets/providers/stepfun.png'
 import qwenLogo from '@/renderer/src/assets/providers/qwen.svg'
+import kimiLogo from '@/renderer/src/assets/providers/kimi.svg'
 
 const props = withDefaults(defineProps<{ providerKey: string; size?: number }>(), { size: 20 })
 
@@ -41,10 +42,11 @@ const LOGOS: Record<string, string> = {
   qoder: qoderLogo,
   stepfun: stepfunLogo,
   qwen: qwenLogo,
+  kimi: kimiLogo,
 }
 
 /** 无底色的黑色字形图标：暗色主题下需反色，否则与卡片背景融为一体 */
-const MONO_KEYS = new Set(['minimax', 'deepseek', 'openrouter', 'qwen'])
+const MONO_KEYS = new Set(['minimax', 'deepseek', 'openrouter', 'qwen', 'kimi'])
 
 const src = computed(() => LOGOS[props.providerKey])
 </script>

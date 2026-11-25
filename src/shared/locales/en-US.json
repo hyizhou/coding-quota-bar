@@ -292,7 +292,11 @@
     "qwenExpiresAt": "Plan expires {date}",
     "qwenRemainingDays": "{n} days left",
     "qwenAutoRenewOn": "Auto-renew on",
-    "qwenAutoRenewOff": "Auto-renew off"
+    "qwenAutoRenewOff": "Auto-renew off",
+    "kimiWeekly": "Weekly Quota",
+    "kimiRateMinutes": "{n}-Minute Quota",
+    "kimiRateHours": "{n}-Hour Quota",
+    "kimiRateDays": "{n}-Day Quota"
   },
   "tray": {
     "tooltip": "Coding Quota Bar - AI Usage Monitor",
@@ -309,7 +313,7 @@
   "providers": {
     "zhipu": "Z AI",
     "minimax": "MiniMax",
-    "kimi": "Kimi",
+    "kimi": "Kimi Code",
     "deepseek": "DeepSeek",
     "mimo": "MiMo",
     "opencode-go": "OpenCode Go",

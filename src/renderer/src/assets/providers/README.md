@@ -12,3 +12,4 @@
 - qoder.png — Qoder qoder.com 官方图标（412×412）：https://img.alicdn.com/imgextra/i4/O1CN01QkSxiCocd3D0prc8_!!6000000008124-2-tps-412-412.png
 - stepfun.png — 阶跃星辰 platform.stepfun.com 官方图标（84×84）：https://platform.stepfun.com/images/title-logo.png
 - qwen.svg — 千问，Simple Icons 16.38.1（CC0 1.0）：https://cdn.jsdelivr.net/npm/simple-icons@16.38.1/icons/qwen.svg
+- kimi.svg — Kimi Code，Simple Icons 16.38.1（CC0 1.0）：https://cdn.jsdelivr.net/npm/simple-icons@16.38.1/icons/kimi.svg

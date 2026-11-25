@@ -442,14 +442,16 @@ export function generateMockData(): Record<string, UsageResult | UsageResult[]> 
     },
 
     kimi: {
-      used: 120000,
-      total: 150000,
-      expiresAt: new Date(now + 7 * DAY).toISOString(),
+      // Kimi Code：7 天主窗口 25/100 + 5 小时限速窗口 15/20，托盘取最紧张窗口（75%）
+      used: 75,
+      total: 100,
+      expiresAt: new Date(now + 4 * DAY).toISOString(),
       details: {
         quotas: [
-          { label: '配额', used: 120000, total: 150000, usageRate: 80, resetAt: new Date(now + 7 * DAY).toISOString() }
-        ]
-      }
+          { label: 'quota.kimiWeekly', used: 25, total: 100, usageRate: 25, resetAt: new Date(now + 4 * DAY).toISOString(), limitType: 'kimi-weekly' },
+          { label: 'quota.kimiRateHours', labelParams: { n: 5 }, used: 15, total: 20, usageRate: 75, resetAt: new Date(now + 2 * HOUR).toISOString(), limitType: 'kimi-rate' },
+        ],
+      },
     },
 
     codex: {
