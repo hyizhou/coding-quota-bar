@@ -13,3 +13,4 @@
 - stepfun.png — 阶跃星辰 platform.stepfun.com 官方图标（84×84）：https://platform.stepfun.com/images/title-logo.png
 - qwen.svg — 千问，Simple Icons 16.38.1（CC0 1.0）：https://cdn.jsdelivr.net/npm/simple-icons@16.38.1/icons/qwen.svg
 - kimi.svg — Kimi Code，Simple Icons 16.38.1（CC0 1.0）：https://cdn.jsdelivr.net/npm/simple-icons@16.38.1/icons/kimi.svg
+- commandcode.png — Command Code commandcode.ai 官方图标（192×192）：https://commandcode.ai/favicon/2024/android-chrome-192x192.png

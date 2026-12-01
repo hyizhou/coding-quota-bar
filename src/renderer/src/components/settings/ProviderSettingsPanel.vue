@@ -42,11 +42,11 @@
         </div>
 
         <div v-if="account.enabled" class="account-body">
-          <!-- 认证方式：DeepSeek（API Key / 网页登录），Qoder、阶跃（网页登录 / 手动粘贴） -->
+          <!-- 认证方式：DeepSeek / Command Code（API Key / 网页登录），Qoder、阶跃（网页登录 / 手动粘贴） -->
           <div v-if="hasAuthSeg" class="setting-row">
             <span class="setting-label">{{ $t('settings.authMethodLabel') }}</span>
             <div class="seg">
-              <label v-if="isDeepseek" class="seg-option" :title="$t('settings.authModeApikeyHint')">
+              <label v-if="isDeepseek || isCommandcode" class="seg-option" :title="isCommandcode ? $t('settings.commandcodeApikeyHint') : $t('settings.authModeApikeyHint')">
                 <input type="radio" value="apikey" :name="`auth-${account.id}`" v-model="account.authMode" />
                 <span>API Key</span>
               </label>
@@ -60,7 +60,7 @@
                 />
                 <span>{{ $t(sourceSessionKey) }}</span>
               </label>
-              <label v-if="isDeepseek" class="seg-option" :title="$t('settings.authModeWebloginHint')">
+              <label v-if="isDeepseek || isCommandcode" class="seg-option" :title="isCommandcode ? $t('settings.commandcodeWebloginHint') : $t('settings.authModeWebloginHint')">
                 <input type="radio" value="weblogin" :name="`auth-${account.id}`" v-model="account.authMode" />
                 <span>{{ $t('settings.authModeWeblogin') }}</span>
               </label>
@@ -228,6 +228,7 @@ const LOGIN_LABEL_KEY: Record<string, string> = {
   deepseek: 'settings.webLoginBtn',
   mimo: 'settings.mimoLoginBtn',
   qwen: 'settings.qwenLoginBtn',
+  commandcode: 'settings.commandcodeLoginBtn',
   qoder: 'settings.qoderLoginBtn',
   stepfun: 'settings.stepfunLoginBtn',
 }
@@ -237,9 +238,10 @@ type Source = 'session' | 'manual'
 
 const key = props.info.key
 const isDeepseek = key === 'deepseek'
+const isCommandcode = key === 'commandcode'
 const isQoder = key === 'qoder'
 const isQoderOrStepfun = isQoder || key === 'stepfun'
-const hasAuthSeg = isDeepseek || isQoderOrStepfun
+const hasAuthSeg = isDeepseek || isCommandcode || isQoderOrStepfun
 const loginLabelKey = LOGIN_LABEL_KEY[key] ?? 'settings.webLoginBtn'
 const sourceSessionKey = isQoder ? 'settings.qoderSourceSession' : 'settings.stepfunSourceSession'
 const sourceManualKey = isQoder ? 'settings.qoderSourceManual' : 'settings.stepfunSourceManual'
@@ -287,6 +289,7 @@ function doLogin(account: AccountInfo) {
     case 'deepseek': return a.deepseekWebLogin(account)
     case 'mimo': return a.mimoWebLogin(account)
     case 'qwen': return a.qwenWebLogin(account)
+    case 'commandcode': return a.commandcodeWebLogin(account)
     case 'qoder': return a.qoderWebLogin(account)
     case 'stepfun': return a.stepfunWebLogin(account)
   }
@@ -297,6 +300,7 @@ function doLogout(account: AccountInfo) {
     case 'deepseek': return a.deepseekWebLogout(account)
     case 'mimo': return a.mimoWebLogout(account)
     case 'qwen': return a.qwenWebLogout(account)
+    case 'commandcode': return a.commandcodeWebLogout(account)
     case 'qoder': return a.qoderWebLogout(account)
     case 'stepfun': return a.stepfunWebLogout(account)
   }

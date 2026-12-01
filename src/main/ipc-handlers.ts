@@ -27,6 +27,7 @@ import { mimoWebLogin, mimoWebLogout } from './mimo-auth';
 import { qoderWebLogin, qoderWebLogout, qoderParseManual } from './qoder-auth';
 import { stepfunWebLogin, stepfunWebLogout } from './stepfun-auth';
 import { qwenWebLogin, qwenWebLogout } from './qwen-auth';
+import { commandcodeWebLogin, commandcodeWebLogout } from './commandcode-auth';
 import { checkForUpdate, downloadUpdate, getUpdateStatus } from './update-manager';
 import { getZaiPricing } from './pricing-store';
 import { maskApiKey } from '../shared/mask';
@@ -288,6 +289,14 @@ export function setupIpcHandlers(): void {
   // 千问网页登出
   ipcMain.handle('qwen-web-logout', async (_, accountId: string) => {
     await qwenWebLogout(accountId);
+  });
+
+  // Command Code 网页登录
+  ipcMain.handle('commandcode-web-login', async (_, accountId: string) => commandcodeWebLogin(accountId));
+
+  // Command Code 网页登出
+  ipcMain.handle('commandcode-web-logout', async (_, accountId: string) => {
+    await commandcodeWebLogout(accountId);
   });
 
   // StepFun 按需获取 7/30 天模型用量历史（带日级缓存）

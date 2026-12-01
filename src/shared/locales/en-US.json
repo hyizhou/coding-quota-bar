@@ -55,6 +55,7 @@
     "qoderMessages": "Messages",
     "stepfunTokenExpired": "StepFun session expired, please re-login or update the token",
     "qwenTokenExpired": "Qwen (Bailian) console login expired, please re-login",
+    "commandcodeTokenExpired": "Command Code login expired, please re-login",
     "opencodegoTokenExpired": "Not logged in to OpenCode Go",
     "codexTokenExpired": "Codex CLI auth not found. Please install and login to Codex CLI first",
     "reloginBtn": "Re-login",
@@ -168,6 +169,9 @@
     "stepfunManualSaved": "Token saved",
     "qwenLoginBtn": "Login to Bailian Console",
     "qwenLoginHint": "Token Plan usage is read from the Bailian console; the sk-sp- API key cannot query usage",
+    "commandcodeLoginBtn": "Login to Command Code",
+    "commandcodeApikeyHint": "Query quotas with an API Key generated in Studio",
+    "commandcodeWebloginHint": "Log in to the Command Code web app in a popup to query quotas",
     "webLoginActive": "Logged In",
     "webLogoutBtn": "Log Out",
     "webTokenExpired": "Login expired, click to re-login",
@@ -296,7 +300,14 @@
     "kimiWeekly": "Weekly Quota",
     "kimiRateMinutes": "{n}-Minute Quota",
     "kimiRateHours": "{n}-Hour Quota",
-    "kimiRateDays": "{n}-Day Quota"
+    "kimiRateDays": "{n}-Day Quota",
+    "commandcodeFiveHour": "5-Hour Quota",
+    "commandcodeWeekly": "Weekly Quota",
+    "commandcodeMonthly": "Monthly Quota",
+    "commandcodeCreditsAmount": "Used ${used} / ${total}",
+    "commandcodeBalance": "Credit Balance",
+    "commandcodeMonthlyBalance": "Monthly credits",
+    "commandcodePurchased": "Purchased credits"
   },
   "tray": {
     "tooltip": "Coding Quota Bar - AI Usage Monitor",
@@ -321,7 +332,8 @@
     "openrouter": "OpenRouter",
     "qoder": "Qoder",
     "stepfun": "StepFun",
-    "qwen": "Qwen"
+    "qwen": "Qwen",
+    "commandcode": "Command Code"
   },
   "concurrencyTest": {
     "title": "Concurrency Test",

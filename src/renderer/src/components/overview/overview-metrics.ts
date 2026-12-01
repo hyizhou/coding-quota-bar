@@ -90,6 +90,23 @@ function selectPrimaryMetric(providerKey: string, account: AccountUsageData): Ov
     return quotaMetric(rolling, t('quota.opencodeGo5h'))
   }
 
+  if (providerKey === 'commandcode') {
+    const primary = account.quotas.find(q => q.limitType === 'commandcode-5h')
+      ?? account.quotas.find(q => q.limitType === 'commandcode-weekly')
+      ?? account.quotas.find(q => q.limitType === 'commandcode-monthly')
+    if (primary) return quotaMetric(primary, t('quota.commandcodeFiveHour'))
+
+    // 无窗口额度时只突出余额，避免把余额误读为百分比额度
+    return {
+      label: t('quota.commandcodeBalance'),
+      value: account.balance ? formatMoney(account.balance.total, account.balance.currency) : '--',
+      detail: t('overview.balanceOnly'),
+      usageRate: 0,
+      color: 'neutral',
+      hideBar: true,
+    }
+  }
+
   if (providerKey === 'openrouter') {
     // 总览只看账户余额；Key 级用量在详情区域查看（多数 Key 未设限额，限额参考意义低）
     const balance = account.quotas.find(q => q.limitType === 'openrouter-balance')
@@ -137,6 +154,15 @@ function selectSecondaryMetrics(providerKey: string, account: AccountUsageData):
   if (providerKey === 'opencode-go') {
     return account.quotas
       .filter(q => q.limitType === 'weekly' || q.limitType === 'monthly')
+      .map(q => secondaryFromQuota(q))
+  }
+
+  if (providerKey === 'commandcode') {
+    const primary = account.quotas.find(q => q.limitType === 'commandcode-5h')
+      ?? account.quotas.find(q => q.limitType === 'commandcode-weekly')
+      ?? account.quotas.find(q => q.limitType === 'commandcode-monthly')
+    return account.quotas
+      .filter(q => (q.limitType === 'commandcode-weekly' || q.limitType === 'commandcode-monthly') && q.limitType !== primary?.limitType)
       .map(q => secondaryFromQuota(q))
   }
 

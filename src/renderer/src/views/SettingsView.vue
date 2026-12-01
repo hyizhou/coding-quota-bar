@@ -368,6 +368,8 @@ const panelActions: ProviderSettingsActions = {
   qoderWebLogout: handleQoderWebLogout,
   qwenWebLogin: handleQwenWebLogin,
   qwenWebLogout: handleQwenWebLogout,
+  commandcodeWebLogin: handleCommandcodeWebLogin,
+  commandcodeWebLogout: handleCommandcodeWebLogout,
   stepfunWebLogin: handleStepfunWebLogin,
   stepfunWebLogout: handleStepfunWebLogout,
   onApiKeyInput,
@@ -679,6 +681,24 @@ async function handleQwenWebLogout(account: AccountInfo) {
   if (freshConfig) currentConfig.value = freshConfig
 }
 
+async function handleCommandcodeWebLogin(account: AccountInfo) {
+  const result = await window.electronAPI.commandcodeWebLogin(account.id)
+  if (result.success) {
+    // 登录在主进程写入登录态，同步本地状态避免自动保存回退认证模式
+    account.authMode = 'weblogin'
+    account.webTokenStatus = 'active'
+    const freshConfig = await window.electronAPI.getConfig()
+    if (freshConfig) currentConfig.value = freshConfig
+  }
+}
+
+async function handleCommandcodeWebLogout(account: AccountInfo) {
+  await window.electronAPI.commandcodeWebLogout(account.id)
+  account.webTokenStatus = 'none'
+  const freshConfig = await window.electronAPI.getConfig()
+  if (freshConfig) currentConfig.value = freshConfig
+}
+
 async function handleStepfunWebLogin(account: AccountInfo) {
   const result = await window.electronAPI.stepfunWebLogin(account.id, account.region ?? 'cn')
   if (result.success) {
@@ -702,6 +722,7 @@ const LOGOUT_HANDLERS: Record<string, (account: AccountInfo) => Promise<void>> =
   mimo: handleMimoWebLogout,
   qoder: handleQoderWebLogout,
   qwen: handleQwenWebLogout,
+  commandcode: handleCommandcodeWebLogout,
   stepfun: handleStepfunWebLogout,
 }
 
@@ -814,7 +835,9 @@ onMounted(async () => {
             ? ((account as any).qoderCookieSource !== 'manual' && (account as any).qoderLoggedIn ? 'active' : 'none')
             : key === 'stepfun'
               ? ((account as any).stepfunCookieSource !== 'manual' && (account as any).stepfunLoggedIn ? 'active' : 'none')
-              : (account.hasWebToken ? 'active' : 'none'),
+              : key === 'commandcode'
+                ? ((account as any).commandcodeLoggedIn ? 'active' : 'none')
+                : (account.hasWebToken ? 'active' : 'none'),
       apiKeyDirty: false,
       qoderCookieSource: (account as any).qoderCookieSource ?? 'session',
       qoderSite: (account as any).qoderSite ?? 'international',

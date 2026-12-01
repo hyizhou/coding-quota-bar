@@ -146,7 +146,7 @@
                 <template v-if="getActiveAccount(activeProvider)!.error === 'TOKEN_EXPIRED'">
                   <template v-if="activeProvider.key === 'codex'">{{ $t('main.codexTokenExpired') }}</template>
                   <template v-else>
-                    {{ activeProvider.key === 'mimo' ? $t('main.mimoTokenExpired') : activeProvider.key === 'opencode-go' ? $t('main.opencodegoTokenExpired') : activeProvider.key === 'qoder' ? $t('main.qoderTokenExpired') : activeProvider.key === 'stepfun' ? $t('main.stepfunTokenExpired') : activeProvider.key === 'qwen' ? $t('main.qwenTokenExpired') : $t('main.deepseekTokenExpired') }}
+                    {{ activeProvider.key === 'mimo' ? $t('main.mimoTokenExpired') : activeProvider.key === 'opencode-go' ? $t('main.opencodegoTokenExpired') : activeProvider.key === 'qoder' ? $t('main.qoderTokenExpired') : activeProvider.key === 'stepfun' ? $t('main.stepfunTokenExpired') : activeProvider.key === 'qwen' ? $t('main.qwenTokenExpired') : activeProvider.key === 'commandcode' ? $t('main.commandcodeTokenExpired') : $t('main.deepseekTokenExpired') }}
                     <button class="relogin-btn" @click="$emit('open-settings')">{{ $t('main.reloginBtn') }}</button>
                   </template>
                 </template>
@@ -161,6 +161,7 @@
               <MiMoSection v-else-if="activeProvider.key === 'mimo'" :account="getActiveAccount(activeProvider)!" />
               <OpenCodeGoSection v-else-if="activeProvider.key === 'opencode-go'" :account="getActiveAccount(activeProvider)!" />
               <KimiSection v-else-if="activeProvider.key === 'kimi'" :account="getActiveAccount(activeProvider)!" />
+              <CommandCodeSection v-else-if="activeProvider.key === 'commandcode'" :account="getActiveAccount(activeProvider)!" />
               <CodexSection v-else-if="activeProvider.key === 'codex'" :account="getActiveAccount(activeProvider)!" />
               <QoderSection v-else-if="activeProvider.key === 'qoder'" :account="getActiveAccount(activeProvider)!" />
               <StepFunSection v-else-if="activeProvider.key === 'stepfun'" :account="getActiveAccount(activeProvider)!" />
@@ -200,6 +201,7 @@ import ResetPackageBadge from '../components/ResetPackageBadge.vue'
 import DeepSeekServiceStatus from '../components/deepseek/DeepSeekServiceStatus.vue'
 import OpenCodeGoSection from '../components/opencode-go/OpenCodeGoSection.vue'
 import KimiSection from '../components/kimi/KimiSection.vue'
+import CommandCodeSection from '../components/commandcode/CommandCodeSection.vue'
 import CodexSection from '../components/codex/CodexSection.vue'
 import OpenRouterSection from '../components/openrouter/OpenRouterSection.vue'
 import QoderSection from '../components/qoder/QoderSection.vue'

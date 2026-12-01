@@ -4,6 +4,7 @@
 export { ZaiProvider } from './zai';
 export { MiniMaxProvider } from './minimax';
 export { KimiProvider } from './kimi';
+export { CommandCodeProvider } from './commandcode';
 export { CodexProvider } from './codex';
 export { OpenCodeGoProvider } from './opencode-go';
 export { OpenRouterProvider } from './openrouter';

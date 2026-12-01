@@ -229,6 +229,14 @@ contextBridge.exposeInMainWorld('electronAPI', {
     subscribe('qwen-web-login-success', callback),
 
   /**
+   * Command Code 网页登录（Cookie 认证，persist:commandcode-{accountId} 持久化）
+   */
+  commandcodeWebLogin: (accountId: string) => ipcRenderer.invoke('commandcode-web-login', accountId),
+  commandcodeWebLogout: (accountId: string) => ipcRenderer.invoke('commandcode-web-logout', accountId),
+  onCommandcodeWebLoginSuccess: (callback: (accountId: string) => void) =>
+    subscribe('commandcode-web-login-success', callback),
+
+  /**
    * StepFun 按需获取模型用量历史（7/30 天）
    */
   stepfunFetchUsageHistory: (accountId: string, days: 7 | 30) =>

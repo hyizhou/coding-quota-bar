@@ -2,6 +2,7 @@ import type { AccountConfig, Provider, ProviderConfig, ProviderTypeConfig } from
 import { ZaiProvider } from '../providers/zai';
 import { MiniMaxProvider } from '../providers/minimax';
 import { KimiProvider } from '../providers/kimi';
+import { CommandCodeProvider } from '../providers/commandcode';
 import { DeepSeekProvider } from '../providers/deepseek';
 import { MiMoProvider } from '../providers/mimo';
 import { OpenCodeGoProvider } from '../providers/opencode-go';
@@ -20,6 +21,7 @@ export const PROVIDER_CLASSES = {
   zhipu: ZaiProvider,
   minimax: MiniMaxProvider,
   kimi: KimiProvider,
+  commandcode: CommandCodeProvider,
   deepseek: DeepSeekProvider,
   mimo: MiMoProvider,
   'opencode-go': OpenCodeGoProvider,
@@ -48,8 +50,8 @@ export function isAccountLoadable(type: string, account: AccountConfig): boolean
   if ((authMode === 'apikey' || type === 'opencode-go') && !account.apiKey?.trim()) {
     return false;
   }
-  // MiMo/Qoder/StepFun 使用 Cookie 认证（session 模式无 webToken），Codex 读取本地 auth 文件
-  if (authMode === 'weblogin' && type !== 'mimo' && type !== 'codex' && type !== 'qoder' && type !== 'stepfun' && !account.webToken?.trim()) {
+  // MiMo/Qoder/StepFun/Command Code 使用 Cookie 认证（session 模式无 webToken），Codex 读取本地 auth 文件
+  if (authMode === 'weblogin' && type !== 'mimo' && type !== 'codex' && type !== 'qoder' && type !== 'stepfun' && type !== 'commandcode' && !account.webToken?.trim()) {
     return false;
   }
   return true;

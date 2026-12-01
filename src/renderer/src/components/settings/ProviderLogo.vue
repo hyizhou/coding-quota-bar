@@ -27,6 +27,7 @@ import qoderLogo from '@/renderer/src/assets/providers/qoder.png'
 import stepfunLogo from '@/renderer/src/assets/providers/stepfun.png'
 import qwenLogo from '@/renderer/src/assets/providers/qwen.svg'
 import kimiLogo from '@/renderer/src/assets/providers/kimi.svg'
+import commandcodeLogo from '@/renderer/src/assets/providers/commandcode.png'
 
 const props = withDefaults(defineProps<{ providerKey: string; size?: number }>(), { size: 20 })
 
@@ -43,6 +44,7 @@ const LOGOS: Record<string, string> = {
   stepfun: stepfunLogo,
   qwen: qwenLogo,
   kimi: kimiLogo,
+  commandcode: commandcodeLogo,
 }
 
 /** 无底色的黑色字形图标：暗色主题下需反色，否则与卡片背景融为一体 */

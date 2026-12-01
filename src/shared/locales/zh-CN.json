@@ -55,6 +55,7 @@
     "qoderMessages": "消息数",
     "stepfunTokenExpired": "阶跃星辰登录已过期，请重新登录或更新 Token",
     "qwenTokenExpired": "千问（百炼）控制台登录已过期，请重新登录",
+    "commandcodeTokenExpired": "Command Code 登录已过期，请重新登录",
     "opencodegoTokenExpired": "未登录 OpenCode Go",
     "codexTokenExpired": "未找到 Codex CLI 登录信息，请先安装并登录 Codex CLI",
     "reloginBtn": "重新登录",
@@ -168,6 +169,9 @@
     "stepfunManualSaved": "已保存 Token",
     "qwenLoginBtn": "登录百炼控制台",
     "qwenLoginHint": "Token Plan 用量需通过百炼控制台登录查询，sk-sp- 套餐 Key 无法查询用量",
+    "commandcodeLoginBtn": "登录 Command Code",
+    "commandcodeApikeyHint": "使用 Studio 生成的 API Key 查询额度",
+    "commandcodeWebloginHint": "在弹窗中登录 Command Code 网页版以查询额度",
     "webLoginActive": "已登录",
     "webLogoutBtn": "退出登录",
     "webTokenExpired": "登录已过期，点击重新登录",
@@ -296,7 +300,14 @@
     "kimiWeekly": "周额度",
     "kimiRateMinutes": "{n}分钟额度",
     "kimiRateHours": "{n}小时额度",
-    "kimiRateDays": "{n}天额度"
+    "kimiRateDays": "{n}天额度",
+    "commandcodeFiveHour": "5小时额度",
+    "commandcodeWeekly": "周额度",
+    "commandcodeMonthly": "月度额度",
+    "commandcodeCreditsAmount": "已用 ${used} / ${total}",
+    "commandcodeBalance": "额度余额",
+    "commandcodeMonthlyBalance": "月度额度",
+    "commandcodePurchased": "加购额度"
   },
   "tray": {
     "tooltip": "Coding Quota Bar - AI用量监控",
@@ -321,7 +332,8 @@
     "openrouter": "OpenRouter",
     "qoder": "Qoder",
     "stepfun": "阶跃星辰",
-    "qwen": "千问"
+    "qwen": "千问",
+    "commandcode": "Command Code"
   },
   "concurrencyTest": {
     "title": "并发测试",

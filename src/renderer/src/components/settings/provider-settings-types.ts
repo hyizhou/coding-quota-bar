@@ -56,6 +56,8 @@ export interface ProviderSettingsActions {
   qoderWebLogout: (account: AccountInfo) => void
   qwenWebLogin: (account: AccountInfo) => void
   qwenWebLogout: (account: AccountInfo) => void
+  commandcodeWebLogin: (account: AccountInfo) => void
+  commandcodeWebLogout: (account: AccountInfo) => void
   stepfunWebLogin: (account: AccountInfo) => void
   stepfunWebLogout: (account: AccountInfo) => void
   onApiKeyInput: (account: AccountInfo, event: Event) => void

@@ -454,6 +454,32 @@ export function generateMockData(): Record<string, UsageResult | UsageResult[]> 
       },
     },
 
+    commandcode: {
+      // Command Code：5 小时 62/100、周 41/100、30 天月度周期已过半（剩余 69.50 + 加购 10.00），套餐 Pro，托盘取最高已用率（62%）
+      used: 62,
+      total: 100,
+      expiresAt: new Date(now + 2 * HOUR).toISOString(),
+      level: 'Pro',
+      details: {
+        quotas: [
+          { label: 'quota.commandcodeFiveHour', used: 62, total: 100, usageRate: 62, resetAt: new Date(now + 2 * HOUR).toISOString(), limitType: 'commandcode-5h' },
+          { label: 'quota.commandcodeWeekly', used: 41, total: 100, usageRate: 41, resetAt: new Date(now + 3 * DAY).toISOString(), limitType: 'commandcode-weekly' },
+          { label: 'quota.commandcodeMonthly', labelParams: { usedCredits: '40.50', totalCredits: '110.00' }, used: 40.5, total: 110, usageRate: (40.5 / 110) * 100, resetAt: new Date(now + 15 * DAY).toISOString(), limitType: 'commandcode-monthly' },
+        ],
+        balance: { total: '79.50', gift: '69.50', cash: '10.00', frozen: '0.00', currency: 'USD' },
+        subscription: {
+          plan: 'Pro',
+          status: 'active',
+          currentRenewTime: mockDateKey(15),
+          nextRenewTime: mockDateKey(-15),
+          autoRenew: true,
+          actualPrice: 0,
+          renewPrice: 0,
+          billingCycle: '',
+        },
+      },
+    },
+
     codex: {
       used: 65,
       total: 100,

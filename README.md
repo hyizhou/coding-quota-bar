@@ -44,6 +44,7 @@ Hover over or click the icon to pop up the detail panel and view the usage detai
 | **StepFun** | Web login / pasted token | Step Plan quotas (rate windows or credits + top-up packs), account balance, credit usage charts |
 | **Qwen (Bailian)** | Web login (Bailian console) | Token Plan monthly / 5-hour credit quotas with used / total Credits, reset time, plan tier and expiry; supports the China and international sites |
 | **Kimi Code** | API Key | 7-day coding quota and rolling rate-limit windows (request counts, reset time) |
+| **Command Code** | API Key / Web login | 5-hour and weekly rolling windows, monthly credits quota (used / total), credit balance (monthly / purchased), plan tier and billing period |
 
 ### Multi-Account Management
 

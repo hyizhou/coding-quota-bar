@@ -161,6 +161,7 @@ export interface AccountConfig {
   qoderLoggedIn?: boolean
   stepfunCookieSource?: 'session' | 'manual'
   stepfunLoggedIn?: boolean
+  commandcodeLoggedIn?: boolean
   region?: 'cn' | 'global'
 }
 
@@ -333,6 +334,9 @@ export interface ElectronAPI {
   qwenWebLogin: (accountId: string, region: string) => Promise<{ success: boolean; error?: string }>
   qwenWebLogout: (accountId: string) => Promise<void>
   onQwenWebLoginSuccess: (callback: (accountId: string) => void) => () => void
+  commandcodeWebLogin: (accountId: string) => Promise<{ success: boolean; error?: string }>
+  commandcodeWebLogout: (accountId: string) => Promise<void>
+  onCommandcodeWebLoginSuccess: (callback: (accountId: string) => void) => () => void
   zaiFetchUsageStats: (accountId: string) => Promise<ZaiUsageStats>
   getZaiPricing: () => Promise<ZaiPricingTable>
   onZaiPricingUpdated: (callback: (pricing: ZaiPricingTable) => void) => () => void

@@ -46,6 +46,9 @@ import {
   qwenRefreshToken,
 } from './qwen-auth';
 import {
+  setCommandcodeAuthDeps,
+} from './commandcode-auth';
+import {
   setDataTransformDeps,
   buildUsageData,
 } from './data-transform';
@@ -129,6 +132,7 @@ async function initialize(): Promise<void> {
   setQoderAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
   setStepfunAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
   setQwenAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
+  setCommandcodeAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
   setDataTransformDeps({ getConfigManager, getScheduler });
   setIpcHandlersDeps({ getConfigManager, getScheduler });
   setPricingStoreDeps({ getPopupWindow: getPopupWindow });
@@ -198,7 +202,7 @@ async function initialize(): Promise<void> {
   scheduler.on('refreshed', async () => {
     trayManager?.stopLoading();
 
-    // 自动刷新 DeepSeek/千问 token；同步 MiMo/Qoder 登录状态
+    // 自动刷新 DeepSeek/千问 token；同步 MiMo/Qoder/Command Code 登录状态
     if (!isAutoRefreshingToken) {
       const aggregated = scheduler!.getAggregatedData();
       if (aggregated) {
@@ -206,6 +210,8 @@ async function initialize(): Promise<void> {
         const mimoSuccessAccounts: string[] = [];
         const qoderExpiredAccounts: string[] = [];
         const qoderSuccessAccounts: string[] = [];
+        const commandcodeExpiredAccounts: string[] = [];
+        const commandcodeSuccessAccounts: string[] = [];
         for (const [key, result] of aggregated.results) {
           const [provider, accountId] = key.split(':');
           if (result.error === 'TOKEN_EXPIRED') {
@@ -215,12 +221,18 @@ async function initialize(): Promise<void> {
             if (provider === 'qoder') {
               qoderExpiredAccounts.push(accountId);
             }
+            if (provider === 'commandcode') {
+              commandcodeExpiredAccounts.push(accountId);
+            }
           } else if (provider === 'mimo' && !result.error) {
             // MiMo 成功获取数据，记录需要同步登录状态的账户
             mimoSuccessAccounts.push(accountId);
           } else if (provider === 'qoder' && !result.error) {
             // Qoder 成功获取数据，记录需要同步登录状态的账户
             qoderSuccessAccounts.push(accountId);
+          } else if (provider === 'commandcode' && !result.error) {
+            // Command Code 成功获取数据，记录需要同步登录状态的账户
+            commandcodeSuccessAccounts.push(accountId);
           }
         }
 
@@ -265,6 +277,35 @@ async function initialize(): Promise<void> {
                 const account = qoder.accounts.find(a => a.id === accountId);
                 if (account && account.qoderCookieSource !== 'manual' && account.qoderLoggedIn) {
                   account.qoderLoggedIn = false;
+                  needSave = true;
+                }
+              }
+              if (needSave) {
+                await configManager!.updateConfig({ providers });
+              }
+            }
+          }
+        }
+
+        // Command Code 登录状态同步：成功置真；TOKEN_EXPIRED（Provider 内已重试一次）置假
+        if (commandcodeSuccessAccounts.length > 0 || commandcodeExpiredAccounts.length > 0) {
+          const cfg = configManager?.getConfig();
+          if (cfg) {
+            const providers = structuredClone(cfg.providers);
+            const commandcode = providers.commandcode as import('../shared/types').ProviderTypeConfig;
+            if (commandcode?.accounts) {
+              let needSave = false;
+              for (const accountId of commandcodeSuccessAccounts) {
+                const account = commandcode.accounts.find(a => a.id === accountId);
+                if (account && account.authMode === 'weblogin' && !account.commandcodeLoggedIn) {
+                  account.commandcodeLoggedIn = true;
+                  needSave = true;
+                }
+              }
+              for (const accountId of commandcodeExpiredAccounts) {
+                const account = commandcode.accounts.find(a => a.id === accountId);
+                if (account && account.commandcodeLoggedIn) {
+                  account.commandcodeLoggedIn = false;
                   needSave = true;
                 }
               }
