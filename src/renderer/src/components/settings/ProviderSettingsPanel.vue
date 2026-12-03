@@ -41,7 +41,16 @@
           </button>
         </div>
 
-        <div v-if="account.enabled" class="account-body">
+        <!--
+          停用不隐藏内容：整块灰化并 inert 冻结（阻断点击与 Tab 焦点），仅卡片头可操作。
+          入口卡片的绿灯只表示"存在账户记录"，隐藏会让"配过再停用"与"没配过"看起来一样。
+          Vue 3.5 未把 inert 视作布尔属性，false 会渲染成 inert="false" 仍然生效，故用 undefined 走移除分支。
+        -->
+        <div
+          class="account-body"
+          :class="{ 'is-frozen': !account.enabled }"
+          :inert="!account.enabled || undefined"
+        >
           <!-- 认证方式：DeepSeek / Command Code（API Key / 网页登录），Qoder、阶跃（网页登录 / 手动粘贴） -->
           <div v-if="hasAuthSeg" class="setting-row">
             <span class="setting-label">{{ $t('settings.authMethodLabel') }}</span>
@@ -378,6 +387,13 @@ function doLogout(account: AccountInfo) {
   flex-direction: column;
   gap: 8px;
   margin-top: 10px;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+/* 账户停用：内容整体灰化冻结，保留可见以便辨认已配置了什么 */
+.account-body.is-frozen {
+  opacity: 0.55;
+  filter: grayscale(1);
 }
 
 .add-account {

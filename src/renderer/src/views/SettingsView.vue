@@ -84,6 +84,7 @@
                   >
                     <ProviderLogo :provider-key="info.key" />
                     <span class="provider-tile-name">{{ $t(`providers.${info.key}`) }}</span>
+                    <span v-if="isProviderConfigured(info)" class="provider-tile-led"></span>
                   </button>
                 </div>
               </div>
@@ -308,6 +309,17 @@ const filteredProviderList = computed(() => {
     return false
   })
 })
+
+/**
+ * 入口卡片「已配置」状态灯的判定：该服务商下存在账户记录即算（停用也算，删光才熄灭）。
+ * Codex 总会自动补一个 enabled:false 的占位账户且凭证不存于配置，开关即其全部配置，
+ * 因此只看 accounts[0].enabled。
+ */
+function isProviderConfigured(info: ProviderInfo): boolean {
+  if (info.key === 'codex') return info.accounts[0]?.enabled ?? false
+  return info.accounts.length > 0
+}
+
 const searchActive = computed(() => searchQuery.value.trim() !== '')
 const filteredGeneralKeys = computed(() => {
   const q = searchQuery.value.trim().toLowerCase()
@@ -1286,6 +1298,18 @@ function handleUpdateClick() {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* 已配置状态灯：钉在卡片右端，低调绿 + 极弱光晕；未配置的卡片不渲染此节点 */
+.provider-tile-led {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: #22c55e;
+  opacity: 0.85;
+  box-shadow: 0 0 4px rgba(34, 197, 94, 0.45);
 }
 
 .save-status { font-size: 11px; color: #4CAF50; }
