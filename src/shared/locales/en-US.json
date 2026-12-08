@@ -182,7 +182,9 @@
     "testFailed": "Failed",
     "testLatency": "{ms}ms",
     "searchPlaceholder": "Search settings...",
-    "noMatch": "No matches"
+    "noMatch": "No matches",
+    "zhipuResetPackageNotify": "Reset Package Alerts",
+    "zhipuResetPackageNotifyHint": "Send a system notification with the expiry time when an account receives new reset packages"
   },
   "provider": {
     "expired": "Expired",
@@ -410,5 +412,14 @@
     "yearly": "Yearly",
     "monthly": "Monthly",
     "yuan": "¥{n}"
+  },
+  "notification": {
+    "resetPackageTitle": "New {provider} reset package",
+    "resetPackagePart": "{type} ×{n} ({expire})",
+    "resetPackagePartPlain": "{type} ×{n}",
+    "resetPackageExpireEarliest": "{time} at the earliest",
+    "resetPackageSeparator": "; ",
+    "resetPackagePlain": "{body}.",
+    "resetPackageWithAccount": "{account}: {body}."
   }
 }

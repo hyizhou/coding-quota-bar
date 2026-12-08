@@ -492,13 +492,17 @@ export class ZaiProvider implements Provider {
     const summarize = (items?: ZaiResetPackageItem[]): ResetPackageSummary => {
       const available = (items ?? []).filter(i => i.available);
       // expireTime 为北京时间的 'YYYY-MM-DD HH:mm:ss'，显式标记 +08:00 避免跨时区解析偏移
-      const earliest = available
-        .map(i => new Date(`${i.expireTime.replace(' ', 'T')}+08:00`).getTime())
-        .filter(ts => !isNaN(ts))
-        .sort((a, b) => a - b)[0];
+      const entries = available
+        .map(i => ({ recordId: i.recordId, ts: new Date(`${i.expireTime.replace(' ', 'T')}+08:00`).getTime() }))
+        .filter(e => !isNaN(e.ts))
+        .sort((a, b) => a.ts - b.ts);
       return {
         count: available.length,
-        earliestExpireAt: earliest != null ? new Date(earliest).toISOString() : undefined
+        earliestExpireAt: entries[0] ? new Date(entries[0].ts).toISOString() : undefined,
+        // 记录明细供主进程识别两次刷新之间新到的重置包
+        items: entries
+          .filter(e => Number.isFinite(e.recordId))
+          .map(e => ({ recordId: e.recordId, expireAt: new Date(e.ts).toISOString() }))
       };
     };
     return {

@@ -889,6 +889,7 @@ onMounted(async () => {
       key,
       label: t(`providers.${key}`),
       accounts,
+      notifyNewResetPackage: providerConfig?.notifyNewResetPackage ?? true,
     }
   })
   refreshInterval.value = String(config.refreshInterval)
@@ -976,7 +977,7 @@ async function saveConfig() {
   saveStatus.value = t('settings.saving')
   saveError.value = false
 
-  const providers: Record<string, { accounts: Partial<AccountConfig>[] }> = {}
+  const providers: Record<string, { accounts: Partial<AccountConfig>[]; notifyNewResetPackage?: boolean }> = {}
   // 记录本次携带新密钥的账户，保存成功后再回填脱敏占位并清理明文；
   // 不能在构建 update 时就翻转 apiKeyDirty —— 那会让输入框在保存完成前
   // 突然清空（表现为抖动后显示空白），且失败时用户输入会丢失
@@ -1018,6 +1019,12 @@ async function saveConfig() {
         return update
       })
     }
+  }
+
+  // 智谱平台级配置：重置包到账提醒开关
+  const zhipuInfo = providerList.value.find(info => info.key === 'zhipu')
+  if (zhipuInfo && providers.zhipu) {
+    providers.zhipu.notifyNewResetPackage = zhipuInfo.notifyNewResetPackage ?? true
   }
 
   try {
@@ -1124,12 +1131,13 @@ function handleUpdateClick() {
   flex-direction: column;
 }
 
-.settings-body::-webkit-scrollbar,
-.settings-page.is-detail::-webkit-scrollbar { width: 3px; }
-.settings-body::-webkit-scrollbar-thumb,
-.settings-page.is-detail::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+.settings-body::-webkit-scrollbar { width: 3px; }
+.settings-body::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
 
+/* 详情页：服务商级设置固定在上方，账户列表（ProviderSettingsPanel 内的 .provider-panel）在其下独立滚动 */
 .settings-page.is-detail {
+  display: flex;
+  flex-direction: column;
   padding: 10px 10px 0;
 }
 

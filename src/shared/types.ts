@@ -25,6 +25,8 @@ export interface AccountConfig {
  */
 export interface ProviderTypeConfig {
   accounts: AccountConfig[];
+  /** 智谱独有：新获得重置包时弹系统通知提醒（所有账户共用），缺省开启 */
+  notifyNewResetPackage?: boolean;
 }
 
 /**
@@ -239,11 +241,20 @@ export interface SubscriptionInfo {
 }
 
 /**
+ * 单个可用重置包记录
+ */
+export interface ResetPackageItem {
+  recordId: number;       // 服务端记录 ID
+  expireAt: string;       // 过期时间 ISO 8601
+}
+
+/**
  * 单类重置包（充值卡）统计
  */
 export interface ResetPackageSummary {
   count: number;              // 可用数量（available === true）
   earliestExpireAt?: string;  // 可用卡中最早过期时间 ISO 8601
+  items?: ResetPackageItem[]; // 可用包明细（仅含记录 ID 与过期时间均有效的条目）
 }
 
 /**

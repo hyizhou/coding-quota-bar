@@ -182,7 +182,9 @@
     "testFailed": "连接失败",
     "testLatency": "{ms}ms",
     "searchPlaceholder": "搜索设置项...",
-    "noMatch": "没有匹配项"
+    "noMatch": "没有匹配项",
+    "zhipuResetPackageNotify": "重置包到账提醒",
+    "zhipuResetPackageNotifyHint": "账户获得新的重置包时发送系统通知，并告知过期时间"
   },
   "provider": {
     "expired": "已过期",
@@ -410,5 +412,14 @@
     "yearly": "年付",
     "monthly": "月付",
     "yuan": "¥{n}"
+  },
+  "notification": {
+    "resetPackageTitle": "{provider}新到重置包",
+    "resetPackagePart": "{type} ×{n}（{expire}）",
+    "resetPackagePartPlain": "{type} ×{n}",
+    "resetPackageExpireEarliest": "最早{time}",
+    "resetPackageSeparator": "；",
+    "resetPackagePlain": "{body}。",
+    "resetPackageWithAccount": "{account}：{body}。"
   }
 }

@@ -29,6 +29,8 @@ export interface ProviderInfo {
   key: string
   label: string
   accounts: AccountInfo[]
+  /** 智谱独有：重置包到账提醒开关（平台级，所有账户共用） */
+  notifyNewResetPackage?: boolean
 }
 
 export interface TestState {

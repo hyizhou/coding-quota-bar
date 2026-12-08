@@ -167,6 +167,8 @@ export interface AccountConfig {
 
 export interface ProviderTypeConfig {
   accounts: AccountConfig[]
+  /** 智谱独有：新获得重置包时弹系统通知提醒（所有账户共用），缺省开启 */
+  notifyNewResetPackage?: boolean
 }
 
 export type ComponentStatus = 'operational' | 'degraded_performance' | 'partial_outage' | 'major_outage'

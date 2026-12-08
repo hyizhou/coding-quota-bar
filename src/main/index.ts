@@ -3,7 +3,7 @@ import { app, BrowserWindow } from 'electron';
 import * as fs from 'node:fs';
 import * as path from 'path';
 import { TrayManager } from './tray';
-import { isStoreBuild, applyStoreDataIsolation } from './channel';
+import { isStoreBuild, applyStoreDataIsolation, applyWindowsAppIdentity, LOGIN_ITEM_NAME } from './channel';
 import { ProviderLoader, type LoadedProvider } from './loader';
 import { Scheduler, createScheduler } from './scheduler';
 import { ConfigManager } from './config';
@@ -57,9 +57,13 @@ import {
   setupIpcHandlers,
 } from './ipc-handlers';
 import { setPricingStoreDeps, refreshZaiPricing } from './pricing-store';
+import { setResetPackageNotifierDeps, handleUsageRefreshed, dropResetPackageBaselines } from './reset-package-notifier';
 
 // 商店版（MSIX）数据隔离：必须在任何模块读取 userData 之前完成重定向
 applyStoreDataIsolation();
+
+// 系统通知的应用标识：须与安装器写入开始菜单快捷方式的标识一致
+applyWindowsAppIdentity();
 
 app.commandLine.appendSwitch('wm-window-animations-disabled');
 
@@ -136,6 +140,7 @@ async function initialize(): Promise<void> {
   setDataTransformDeps({ getConfigManager, getScheduler });
   setIpcHandlersDeps({ getConfigManager, getScheduler });
   setPricingStoreDeps({ getPopupWindow: getPopupWindow });
+  setResetPackageNotifierDeps({ getConfigManager });
 
   // 3. 初始化 autoUpdater 事件监听
   initAutoUpdaterEvents();
@@ -353,6 +358,10 @@ async function initialize(): Promise<void> {
     // 推送数据到渲染进程
     pushUsageSnapshot();
   });
+
+  // 智谱重置包到账提醒：每次刷新后比对基线
+  scheduler.on('refreshed', handleUsageRefreshed);
+
   scheduler.start();
 
   // 9. 设置开机自启
@@ -418,6 +427,8 @@ function setupConfigListeners(): void {
         const providers = ProviderLoader.loadProviders(newConfig.providers);
         // 仅新增/配置变化的账户发起独立请求，正常运行的 Provider 不再全量重刷
         const incrementalKeys = diffChangedProviderKeys(loadedProviders, providers);
+        // 账户配置已变化：重置包提醒的基线作废，重新拿到数据时按首次处理
+        dropResetPackageBaselines(incrementalKeys);
         scheduler!.setProviders(providers);
         loadedProviders = providers;
         scheduler!.setColorThresholds(newConfig.display.colorThresholds);
@@ -500,7 +511,8 @@ function updateAutoStart(enabled: boolean): void {
     return;
   }
   app.setLoginItemSettings({
-    openAtLogin: enabled
+    openAtLogin: enabled,
+    name: LOGIN_ITEM_NAME
   });
   console.log(`[App] Auto-start: ${enabled ? 'enabled' : 'disabled'}`);
   trayManager?.setAutoStart(enabled);

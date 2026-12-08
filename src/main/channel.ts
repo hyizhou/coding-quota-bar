@@ -16,6 +16,29 @@ export function isStoreBuild(): boolean {
 }
 
 /**
+ * 安装器（electron-builder NSIS）写入开始菜单快捷方式的 AppUserModelID，
+ * 取值须与 electron-builder.json 的 appId 保持一致
+ */
+const WINDOWS_APP_USER_MODEL_ID = 'top.hyizhou.codingquotabar';
+
+/**
+ * 系统通知的应用标识：Electron 默认生成 electron.app.<可执行文件产品名>，与快捷方式上的标识不一致时
+ * 通知无法归属到本应用；显式设为安装器写入的标识。商店版（MSIX）由包身份提供标识，不可覆盖
+ */
+export function applyWindowsAppIdentity(): void {
+  if (!isStoreBuild()) {
+    app.setAppUserModelId(WINDOWS_APP_USER_MODEL_ID);
+  }
+}
+
+/**
+ * 开机自启注册表值名：固定为 Electron 的历史默认值（electron.app.<可执行文件产品名>）。
+ * setLoginItemSettings 默认用应用标识作值名，应用标识变更后若不固定，
+ * 已开启自启的用户会多出一条新值名的自启项，且关闭自启时删不到旧项
+ */
+export const LOGIN_ITEM_NAME = 'electron.app.Coding Quota Bar';
+
+/**
  * 从可执行文件路径解析 MSIX 包族名（PFN）
  * 安装目录形如 C:\Program Files\WindowsApps\<Name>_<ver>_<arch>__<hash>\...
  * PFN = <Name>_<hash>

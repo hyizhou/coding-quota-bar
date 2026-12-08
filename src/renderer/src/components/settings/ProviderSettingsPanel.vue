@@ -1,9 +1,21 @@
 <!--
-  服务商配置详情页：单家服务商的账户卡片列表与认证设置（账户增删、API Key、网页登录、站点/来源切换、测试连接）。
+  服务商配置详情页：上方固定的服务商级设置区块（所有账户共用的开关）+ 下方可滚动的账户卡片列表与认证设置（账户增删、API Key、网页登录、站点/来源切换、测试连接）。
   只负责渲染：直接修改 info（父级的响应式对象）的嵌套字段即可触发父级的自动保存，
   其余操作经 actions 回调到 SettingsView。
 -->
 <template>
+  <!--
+    服务商级设置（所有账户共用）：固定在账户列表上方，不随账户滚动，每个开关一行。
+    没有服务商级设置的服务商不渲染此区块；新增开关时在区块内加一行即可
+  -->
+  <div v-if="key === 'zhipu'" class="provider-options">
+    <label class="toggle-row provider-option" :title="$t('settings.zhipuResetPackageNotifyHint')">
+      <span class="toggle-label provider-option-label">{{ $t('settings.zhipuResetPackageNotify') }}</span>
+      <input type="checkbox" v-model="info.notifyNewResetPackage" />
+      <span class="toggle-switch"></span>
+    </label>
+  </div>
+
   <div class="provider-panel">
     <!-- Codex: 单卡片模式（读取本地 auth 文件，不支持多账号） -->
     <div v-if="info.key === 'codex'" class="account-card">
@@ -321,7 +333,14 @@ function doLogout(account: AccountInfo) {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  /* 账户列表独立滚动：上方的服务商级设置保持固定，账户再多也不会被挤出窗口 */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
+
+.provider-panel::-webkit-scrollbar { width: 3px; }
+.provider-panel::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
 
 /* ===== 账户卡片 ===== */
 .account-card {
@@ -417,6 +436,48 @@ function doLogout(account: AccountInfo) {
   border-color: #3B82F6;
   color: #3B82F6;
   outline: none;
+}
+
+/* 服务商级设置区块：固定在账户列表上方；分隔线通栏，与标题栏边线对齐（负边距抵消详情页 10px 的左右内边距） */
+.provider-options {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0 -10px;
+  padding: 0 10px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.provider-options + .provider-panel {
+  padding-top: 8px;
+}
+
+/* 设置行：无卡片底色、小号开关、轻量文字，弱于账户卡片 */
+.provider-option {
+  min-height: 24px;
+  padding: 0 2px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.provider-option-label {
+  color: var(--text-secondary);
+  transition: color 0.15s;
+}
+.provider-option:hover .provider-option-label {
+  color: var(--text-primary);
+}
+/* 小号开关：28×16（全局标准为 32×18），颜色沿用全局开关 */
+.provider-option .toggle-switch {
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+}
+.provider-option .toggle-switch::after {
+  width: 12px;
+  height: 12px;
+}
+.provider-option input:checked + .toggle-switch::after {
+  transform: translateX(12px);
 }
 
 /* ===== 设置行 + 分段控件 ===== */
