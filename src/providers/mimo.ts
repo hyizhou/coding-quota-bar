@@ -61,7 +61,8 @@ const PLAN_LEVEL_MAP: Record<string, string> = {
   max: 'Max',
 };
 
-const MIMO_CONSOLE_URL = 'https://platform.xiaomimimo.com/console/balance';
+/** MiMo 控制台位于 mimo.mi.com 的 /platform/ 下，API 同源 /api/v1 与 /platform/api/v1 均可访问 */
+const MIMO_CONSOLE_URL = 'https://mimo.mi.com/platform/console/balance';
 
 /**
  * 通过页面内 fetch 调用 MiMo API（Cookie 天然携带）
@@ -74,15 +75,15 @@ async function fetchApiInPage<T>(win: BrowserWindow, path: string): Promise<MiMo
 }
 
 /**
- * 通过页面内 POST fetch 调用 MiMo API（自动从 cookie 读取 api-platform_ph 签名）
+ * 通过页面内 POST fetch 调用 MiMo API（自动从 cookie 读取 mimo-mi-st_ph 签名并作为同名查询参数）
  */
 async function postApiInPage<T>(win: BrowserWindow, path: string, body: Record<string, unknown>): Promise<MiMoApiResponse<T>> {
   return execInPage<MiMoApiResponse<T>>(win, `
     (function() {
       var cookies = document.cookie.split(';').map(function(c) { return c.trim(); });
-      var phCookie = cookies.find(function(c) { return c.startsWith('api-platform_ph='); });
+      var phCookie = cookies.find(function(c) { return c.startsWith('mimo-mi-st_ph='); });
       var phValue = phCookie ? phCookie.split('=').slice(1).join('=').replace(/^"|"$/g, '') : '';
-      var url = '${path}' + (phValue ? '?api-platform_ph=' + encodeURIComponent(phValue) : '');
+      var url = '${path}' + (phValue ? '?mimo-mi-st_ph=' + encodeURIComponent(phValue) : '');
       return fetch(url, {
         method: 'POST',
         credentials: 'include',

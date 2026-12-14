@@ -11,7 +11,7 @@ export default {
     { key: 'deepseek', available: true, envVar: 'DEEPSEEK_API_KEY', baseUrl: 'https://api.deepseek.com', overseasBaseUrl: '', websiteUrl: 'https://platform.deepseek.com/' },
     { key: 'kimi', available: true, envVar: 'KIMI_API_KEY', baseUrl: 'https://api.kimi.com', overseasBaseUrl: '', websiteUrl: '' },
     { key: 'commandcode', available: true, envVar: '', baseUrl: 'https://api.commandcode.ai', overseasBaseUrl: '', websiteUrl: 'https://commandcode.ai/studio' },
-    { key: 'mimo', available: true, envVar: '', baseUrl: 'https://platform.xiaomimimo.com', overseasBaseUrl: '', websiteUrl: 'https://platform.xiaomimimo.com/console/plan-manage' },
+    { key: 'mimo', available: true, envVar: '', baseUrl: 'https://mimo.mi.com', overseasBaseUrl: '', websiteUrl: 'https://mimo.mi.com/platform/console/plan-manage' },
     { key: 'opencode-go', available: true, envVar: 'OPENCODE_API_KEY', baseUrl: 'https://opencode.ai', overseasBaseUrl: '', websiteUrl: 'https://opencode.ai/auth' },
     { key: 'codex', available: true, envVar: '', baseUrl: 'https://chatgpt.com', overseasBaseUrl: '', websiteUrl: 'https://chatgpt.com/' },
     { key: 'openrouter', available: true, envVar: 'OPENROUTER_API_KEY', baseUrl: 'https://openrouter.ai', overseasBaseUrl: '', websiteUrl: 'https://openrouter.ai/settings/keys' },

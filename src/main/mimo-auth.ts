@@ -6,10 +6,10 @@
 import type { BrowserWindow } from 'electron';
 import { createWebLoginFlow, type WebLoginFlowDeps } from './web-login-flow';
 
-/** MiMo 及小米 SSO 允许域（精确 host 匹配，防前缀伪造域名） */
+/** MiMo 及小米 SSO 允许域（精确 host 匹配，防前缀伪造域名）；
+ *  MiMo 控制台域名为 mimo.mi.com，旧 platform.xiaomimimo.com 仅提供重定向。 */
 const ALLOWED_MIMO_HOSTS = new Set([
-  'platform.xiaomimimo.com',
-  'xiaomimimo.com',
+  'mimo.mi.com',
   'account.xiaomi.com',
   'login.xiaomi.com',
   'passport.xiaomi.com',
@@ -52,7 +52,7 @@ async function checkLoginInPage(win: BrowserWindow): Promise<boolean> {
 const flow = createWebLoginFlow({
   providerKey: 'mimo',
   windowTitle: 'MiMo Login',
-  getLoginUrl: () => 'https://platform.xiaomimimo.com/console/balance',
+  getLoginUrl: () => 'https://mimo.mi.com/platform/console/balance',
   isOnSite: isMimoUrl,
   blockForeignNavigation: true,
   allowInAppOpen: isMimoUrl,
