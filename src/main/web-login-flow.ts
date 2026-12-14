@@ -5,6 +5,7 @@
  */
 import { BrowserWindow, session, shell } from 'electron';
 import type { ConfigManager } from './config';
+import type { Scheduler } from './scheduler';
 import type { AccountConfig, ProviderTypeConfig } from '../shared/types';
 import { isSafeHttpUrl } from './utils/security';
 
@@ -12,6 +13,7 @@ import { isSafeHttpUrl } from './utils/security';
 export interface WebLoginFlowDeps {
   getConfigManager: () => ConfigManager | null;
   getPopupWindow: () => BrowserWindow | null;
+  getScheduler?: () => Scheduler | null;
 }
 
 export interface WebLoginFlowOptions<T> {
@@ -133,6 +135,8 @@ export function createWebLoginFlow<T = void>(opts: WebLoginFlowOptions<T>): WebL
         if (popup && !popup.isDestroyed()) {
           popup.webContents.send(opts.successChannel, accountId);
         }
+        // Cookie 类 Provider 重新登录不会改变 LoadedProvider.config，这里直接触发该账户的增量刷新。
+        deps.getScheduler?.()?.queueIncremental([`${opts.providerKey}:${accountId}`]);
       };
 
       const onLoginSuccess = async () => {

@@ -132,11 +132,11 @@ async function initialize(): Promise<void> {
   setPopupManagerDeps({ getTrayManager, getConfigManager });
   setUpdateManagerDeps({ getConfigManager, getPopupWindow: getPopupWindow });
   setDeepseekAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
-  setMimoAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
-  setQoderAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
-  setStepfunAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
+  setMimoAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow, getScheduler });
+  setQoderAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow, getScheduler });
+  setStepfunAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow, getScheduler });
   setQwenAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
-  setCommandcodeAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow });
+  setCommandcodeAuthDeps({ getConfigManager, getPopupWindow: getPopupWindow, getScheduler });
   setDataTransformDeps({ getConfigManager, getScheduler });
   setIpcHandlersDeps({ getConfigManager, getScheduler });
   setPricingStoreDeps({ getPopupWindow: getPopupWindow });
