@@ -32,6 +32,7 @@ electron-builder.yml
 .claude/
 .codex/
 .dsh/
+.zcode/
 CLAUDE.md
 AGENTS.md
 docs/
@@ -39,5 +40,11 @@ scripts/
 .playwright-cli/
 .worktrees/
 
+# UI redesign prototype
+pr/
+
 # Temp (scratch area, e.g. cloned reference repos)
 temp/
+
+# Verification gate outputs and tool cache
+.gate/

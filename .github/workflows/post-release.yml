@@ -1,0 +1,190 @@
+name: Post-release Verification
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Published release tag (for example v1.2.3)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verify-public-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '22.x'
+          check-latest: true
+          cache: 'npm'
+
+      - name: Verify published release assets
+        id: verify
+        shell: bash
+        env:
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ inputs.tag }}
+          IS_PRERELEASE: ${{ github.event.release.prerelease }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -Eeuo pipefail
+          trap 'printf "reason=Command failed at line %s: %s\n" "$LINENO" "$BASH_COMMAND" >> "$GITHUB_OUTPUT"' ERR
+
+          TAG="${INPUT_TAG:-$EVENT_TAG}"
+          VERSION="${TAG#v}"
+          export RELEASE_VERSION="$VERSION"
+
+          tagged_latest_url="https://github.com/${{ github.repository }}/releases/download/${TAG}/latest.yml"
+          tagged_status="$(curl -sS -L -o latest.yml -w '%{http_code}' --connect-timeout 10 --retry 3 "$tagged_latest_url")"
+          [[ "$tagged_status" == "200" ]]
+
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const text = fs.readFileSync('latest.yml', 'utf8');
+          const lines = text.split(/\r?\n/);
+          const scalar = (key) => {
+            const match = lines.find((line) => line.startsWith(`${key}:`));
+            if (!match) return undefined;
+            let value = match.slice(key.length + 1).trim();
+            if ((value.startsWith('"') && value.endsWith('"')) ||
+                (value.startsWith("'") && value.endsWith("'"))) {
+              value = value.slice(1, -1);
+            }
+            return value;
+          };
+
+          const files = [];
+          let currentFile;
+          let inFiles = false;
+          for (const line of lines) {
+            if (line === 'files:') {
+              inFiles = true;
+              continue;
+            }
+            if (!inFiles) continue;
+            if (line && !line.startsWith(' ') && !line.startsWith('- ')) {
+              inFiles = false;
+              continue;
+            }
+            if (line.trimStart().startsWith('- ')) {
+              currentFile = {};
+              files.push(currentFile);
+              const entry = line.trimStart().slice(2);
+              const separator = entry.indexOf(':');
+              if (separator !== -1) {
+                currentFile[entry.slice(0, separator)] = entry.slice(separator + 1).trim();
+              }
+              continue;
+            }
+            if (currentFile && line.trim() && !line.startsWith('      ')) {
+              const separator = line.indexOf(':');
+              if (separator !== -1) {
+                currentFile[line.slice(0, separator)] = line.slice(separator + 1).trim();
+              }
+            }
+          }
+
+          const metadata = {
+            version: scalar('version'),
+            path: scalar('path'),
+            sha512: scalar('sha512'),
+            size: Number(files.find((file) => file.size)?.size),
+          };
+
+          if (!metadata.version || !metadata.path || !metadata.sha512) {
+            throw new Error('latest.yml is missing version, path, or sha512');
+          }
+          if (metadata.version !== process.env.RELEASE_VERSION) {
+            throw new Error(`latest.yml version mismatch: ${metadata.version} != ${process.env.RELEASE_VERSION}`);
+          }
+          if (!Number.isFinite(metadata.size) || metadata.size <= 0) {
+            throw new Error('latest.yml is missing a valid files[].size');
+          }
+
+          fs.writeFileSync('latest-meta.json', JSON.stringify(metadata, null, 2));
+          NODE
+
+          installer_path="$(node -e "const meta=require('./latest-meta.json'); process.stdout.write(encodeURIComponent(meta.path))")"
+          installer_url="https://github.com/${{ github.repository }}/releases/download/${TAG}/${installer_path}"
+          curl -sS -L -o installer.exe --connect-timeout 10 --retry 3 "$installer_url"
+
+          export INSTALLER_PATH=installer.exe
+          node <<'NODE'
+          const crypto = require('node:crypto');
+          const fs = require('node:fs');
+
+          const metadata = require('./latest-meta.json');
+          const stats = fs.statSync(process.env.INSTALLER_PATH);
+          if (stats.size !== metadata.size) {
+            throw new Error(`Installer size mismatch: ${stats.size} != ${metadata.size}`);
+          }
+
+          (async () => {
+            const hash = crypto.createHash('sha512');
+            await new Promise((resolve, reject) => {
+              fs.createReadStream(process.env.INSTALLER_PATH)
+                .on('data', (chunk) => hash.update(chunk))
+                .on('error', reject)
+                .on('end', resolve);
+            });
+
+            const digest = hash.digest('base64');
+            if (digest !== metadata.sha512) {
+              throw new Error('Installer SHA-512 mismatch');
+            }
+          })().catch((error) => {
+            console.error(error instanceof Error ? error.message : String(error));
+            process.exitCode = 1;
+          });
+          NODE
+
+          prerelease="$IS_PRERELEASE"
+          if [[ -z "$prerelease" ]]; then
+            prerelease="$(gh api "repos/${{ github.repository }}/releases/tags/${TAG}" --jq '.prerelease')"
+          fi
+
+          if [[ "$prerelease" != "true" ]]; then
+            latest_url="https://github.com/${{ github.repository }}/releases/latest/download/latest.yml"
+            latest_status="$(curl -sS -L -o latest-stable.yml -w '%{http_code}' --connect-timeout 10 --retry 3 "$latest_url")"
+            [[ "$latest_status" == "200" ]]
+          fi
+
+      - name: Create failure issue
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          VERIFY_REASON: ${{ steps.verify.outputs.reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          existing="$(gh issue list --state open --search "Post-release check failed for ${TAG} in:title" --json number --jq 'length')"
+          if [[ "$existing" -eq 0 ]]; then
+            gh issue create \
+              --title "Post-release check failed for ${TAG}" \
+              --body "The automated post-release verification failed.
+
+          Release tag: \`${TAG}\`
+          Workflow run: ${RUN_URL}
+
+          Failure reason:
+          \`\`\`
+          ${VERIFY_REASON}
+          \`\`\`"
+          fi

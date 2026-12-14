@@ -1,4 +1,4 @@
-import { BrowserWindow, screen } from 'electron';
+import { app, BrowserWindow, screen } from 'electron';
 import * as path from 'path';
 import type { WindowPinMode } from '../shared/types';
 import type { ConfigManager } from './config';
@@ -283,7 +283,7 @@ export function createPopupWindow(
   const constructedAt = Date.now();
   console.log(`[Popup] perf: [${popupModeLabel()}] BrowserWindow 构造耗时 ${constructedAt - createStart}ms（${reason}）`);
 
-  if (process.env.ELECTRON_RENDERER_URL) {
+  if (!app.isPackaged && process.env.ELECTRON_RENDERER_URL) {
     popupWindow.loadURL(process.env.ELECTRON_RENDERER_URL);
   } else {
     popupWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
