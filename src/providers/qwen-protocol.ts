@@ -254,6 +254,21 @@ export function formatSpecCode(specCode: string): string {
   return specCode ? specCode.charAt(0).toUpperCase() + specCode.slice(1) : '';
 }
 
+/** 从 Content-Type 头部参数中提取 multipart boundary（避免正则回溯） */
+function extractMultipartBoundary(contentType: string): string | null {
+  for (const param of contentType.split(';').slice(1)) {
+    const eq = param.indexOf('=');
+    if (eq < 0) continue;
+    if (param.slice(0, eq).trim().toLowerCase() !== 'boundary') continue;
+    let value = param.slice(eq + 1).trim();
+    if (value.startsWith('"') && value.endsWith('"') && value.length >= 2) {
+      value = value.slice(1, -1);
+    }
+    return value || null;
+  }
+  return null;
+}
+
 /**
  * 从 console-login 回传请求中提取 access token：
  * 依次尝试 URL 查询参数、JSON、x-www-form-urlencoded、multipart/form-data
@@ -267,9 +282,9 @@ export function extractAccessToken(query: URLSearchParams, body: string, content
   if (!text) return null;
 
   const ct = contentType.toLowerCase();
-  const multipart = /boundary=("?)([^";]+)\1/i.exec(contentType);
-  if (ct.includes('multipart/form-data') && multipart) {
-    for (const part of text.split(`--${multipart[2]}`)) {
+  const boundary = ct.includes('multipart/form-data') ? extractMultipartBoundary(contentType) : null;
+  if (boundary) {
+    for (const part of text.split(`--${boundary}`)) {
       if (!/name\s*=\s*["'](?:access_token|accessToken)["']/i.test(part)) continue;
       const idx = part.search(/\r?\n\r?\n/);
       if (idx < 0) continue;

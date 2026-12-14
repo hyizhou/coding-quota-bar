@@ -102,7 +102,13 @@ async function createMimoWindow(accountId: string): Promise<BrowserWindow> {
     partition: `persist:mimo-${accountId}`,
     url: MIMO_CONSOLE_URL,
     // 屏蔽小米统计请求，避免 SSL 错误噪音输出到主进程控制台
-    shouldBlockRequest: url => url.includes('tracking.miui.com'),
+    shouldBlockRequest: (url) => {
+      try {
+        return new URL(url).hostname === 'tracking.miui.com';
+      } catch {
+        return false;
+      }
+    },
   });
   // 等待页面 JS 初始化
   await new Promise(r => setTimeout(r, 1000));

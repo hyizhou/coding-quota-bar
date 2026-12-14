@@ -42,6 +42,7 @@ jobs:
         with:
           name: version-manifest
           path: .gate/version-manifest.json
+          include-hidden-files: true
           retention-days: 3
 
   package:
@@ -141,7 +142,10 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: post-gate-reports-${{ matrix.os }}
-          path: .gate/
+          path: |
+            .gate/
+            !.gate/tools/
+          include-hidden-files: true
           retention-days: 7
 
   publish-draft:

@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import * as crypto from 'node:crypto';
 import { app, net } from 'electron';
 import type { ApiFormat, ConcurrencyTestConfig, ConcurrencyTestResult, RequestMetrics } from '../shared/types';
 
@@ -573,7 +574,7 @@ function getHistoryPath(): string {
 }
 
 function generateId(): string {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  return Date.now().toString(36) + crypto.randomBytes(3).toString('hex');
 }
 
 function avg(values: number[]): number {

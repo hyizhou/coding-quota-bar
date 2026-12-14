@@ -91,5 +91,8 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: verify-gate-reports
-          path: .gate/
+          path: |
+            .gate/
+            !.gate/tools/
+          include-hidden-files: true
           retention-days: 7
